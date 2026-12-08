@@ -2,7 +2,7 @@
 
 Zephon is a thin Rust app around the [Nyx-Refrain](https://github.com/pStrikeZ/Nyx-Refrain)
 library crates `raop`, `capture`, `pipeline`, `discovery` and `netutil`. They are git
-dependencies pinned to `rev = "0a2ef7b"` (release 0.9.3). The reasons for this stack are in
+dependencies pinned to `rev = "ca57c18"` (release 0.9.5). The reasons for this stack are in
 [ADR 0001](adr/0001-airplay2-ntp-pcm-on-nyx-refrain-crates.md). Terms are defined in the
 [glossary](GLOSSARY.md), and the UI design is in [design/DESIGN.md](design/DESIGN.md).
 

@@ -10,6 +10,8 @@ All notable changes to this project are listed here. The format follows
 
 - Building from source now needs Rust 1.100 or newer (was 1.95). The GUI library, gpui-kit
   0.13, needs it.
+- Nyx-Refrain 0.9.5: steadier capture on sound cards whose clock runs far off (up to
+  1000 ppm), and the capture follows a new default output device that has another format.
 
 ## [1.0.0] - 2026-11-13
 
