@@ -983,8 +983,8 @@ dependencies = [
 
 [[package]]
 name = "capture"
-version = "0.9.3"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=0a2ef7b#0a2ef7beb0b10a715bf7e1d18eb435ef2471dd80"
+version = "0.9.5"
+source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
 dependencies = [
  "anyhow",
  "hound",
@@ -1652,8 +1652,8 @@ dependencies = [
 
 [[package]]
 name = "discovery"
-version = "0.9.3"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=0a2ef7b#0a2ef7beb0b10a715bf7e1d18eb435ef2471dd80"
+version = "0.9.5"
+source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
 dependencies = [
  "anyhow",
  "netutil",
@@ -1877,7 +1877,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -4633,8 +4633,8 @@ dependencies = [
 
 [[package]]
 name = "netutil"
-version = "0.9.3"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=0a2ef7b#0a2ef7beb0b10a715bf7e1d18eb435ef2471dd80"
+version = "0.9.5"
+source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -5618,8 +5618,8 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pipeline"
-version = "0.9.3"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=0a2ef7b#0a2ef7beb0b10a715bf7e1d18eb435ef2471dd80"
+version = "0.9.5"
+source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
 dependencies = [
  "anyhow",
  "capture",
@@ -5890,8 +5890,8 @@ dependencies = [
 
 [[package]]
 name = "pwnative"
-version = "0.9.3"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=0a2ef7b#0a2ef7beb0b10a715bf7e1d18eb435ef2471dd80"
+version = "0.9.5"
+source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
 dependencies = [
  "libc",
  "rtrb",
@@ -5997,7 +5997,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6129,8 +6129,8 @@ checksum = "f2d43a8c8c74056248124068fde0df374d1ddf9039e747d190f01c36faeaab08"
 
 [[package]]
 name = "raop"
-version = "0.9.3"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=0a2ef7b#0a2ef7beb0b10a715bf7e1d18eb435ef2471dd80"
+version = "0.9.5"
+source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
 dependencies = [
  "capture",
  "chacha20poly1305",
@@ -6545,7 +6545,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -7331,7 +7331,7 @@ dependencies = [
  "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -8489,7 +8489,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]

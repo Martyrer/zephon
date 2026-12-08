@@ -249,7 +249,7 @@ async fn run(
         target: spec.addr,
         interface_name: spec.interface.clone(), // None = auto (skips vEthernet / VPN adapters)
         latency_frames: latency_ms * 441 / 10,
-        volume_db: pct_to_db(volume_pct),
+        volume_db: Some(pct_to_db(volume_pct)),
         // Ap2Config::default() is quiet mode at -144 dB: it streams silence.
         quiet_mode: false,
         ..Default::default()
@@ -572,7 +572,7 @@ async fn teardown(session: Ap2Session, name: &str, limit: Duration) {
 /// dropped, which would leave the session's feeder thread (polling every few ms at audio
 /// priority), the ap2-timing thread with its UDP socket, and the events task running until
 /// the app exits. Run to its end, Nyx cleans up after itself: a session that does start is
-/// torn down here; when the start fails Nyx stops the feeder, but (at rev 0a2ef7b) still
+/// torn down here; when the start fails Nyx stops the feeder, but (at release 0.9.5) still
 /// leaves the timing thread and the events task running, which only Nyx can fix.
 ///
 /// Waits up to [`ABANDON_GRACE`] so a receiver is usually torn down before the controller

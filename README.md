@@ -124,7 +124,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is laid out, a
 
 - The AirPlay 2 protocol, capture pipeline, discovery and firewall code come from the
   [Nyx-Refrain](https://github.com/pStrikeZ/Nyx-Refrain) library crates (MIT), pinned to release
-  0.9.3. Zephon is the app around them.
+  0.9.5. Zephon is the app around them.
 - The GUI is built with [gpui-kit](https://gpui-kit.com) on Zed's [GPUI](https://www.gpui.rs/).
 
 ## License
