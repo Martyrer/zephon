@@ -162,18 +162,18 @@ impl Harness {
     fn open(state: AppState) -> Self {
         let cx = app();
         let ctl = Arc::new(Controller::detached(state.clone()));
-        let (live, (main, view), reference) = cx.update(|cx| {
+        let (live, main, reference) = cx.update(|cx| {
             let live = cx.new(|_| Live { ctl, state });
             cx.set_global(LiveHandle(live.clone()));
-            let main = gpui_kit::open_window(options(), cx, |window, cx| {
-                cx.new(|cx| MainWindow::new(live.clone(), window, cx))
-            })
-            .unwrap();
-            let reference = gpui_kit::open_window(options(), cx, |_, cx| cx.new(|_| Reference))
-                .unwrap()
-                .0;
+            let main = gpui_kit::open_window(options(), cx, {
+                let live = live.clone();
+                move |window, cx| cx.new(|cx| MainWindow::new(live, window, cx))
+            });
+            let reference = gpui_kit::open_window(options(), cx, |_, cx| cx.new(|_| Reference));
             (live, main, reference)
         });
+        let (main, view) = cx.foreground_executor().block_test(main).unwrap();
+        let reference = cx.foreground_executor().block_test(reference).unwrap().0;
         cx.run_until_parked();
         Self {
             cx,
@@ -186,13 +186,13 @@ impl Harness {
 
     /// Opens the settings window over the same state.
     fn open_settings(&self) -> AnyWindowHandle {
-        let window = self.cx.update(|cx| {
-            gpui_kit::open_window(options(), cx, |window, cx| {
-                cx.new(|cx| SettingsView::new(self.live.clone(), window, cx))
+        let live = self.live.clone();
+        let opening = self.cx.update(|cx| {
+            gpui_kit::open_window(options(), cx, move |window, cx| {
+                cx.new(|cx| SettingsView::new(live, window, cx))
             })
-            .unwrap()
-            .0
         });
+        let window = self.cx.foreground_executor().block_test(opening).unwrap().0;
         self.cx.run_until_parked();
         window
     }
