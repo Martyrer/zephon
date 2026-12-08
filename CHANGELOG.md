@@ -6,6 +6,11 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Building from source now needs Rust 1.100 or newer (was 1.95). The GUI library, gpui-kit
+  0.13, needs it.
+
 ## [1.0.0] - 2026-11-13
 
 First public release.

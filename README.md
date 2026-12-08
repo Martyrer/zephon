@@ -106,7 +106,7 @@ neither is the firewall rule.
 
 ## Build from source
 
-Needs Windows, Rust stable with the MSVC toolchain (edition 2024, rustc 1.95 or newer) and the
+Needs Windows, Rust stable with the MSVC toolchain (edition 2024, rustc 1.100 or newer) and the
 Visual Studio C++ build tools.
 
 ```

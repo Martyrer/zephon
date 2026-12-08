@@ -9,7 +9,7 @@ authors = ["Martyrer"]
 readme = "README.md"
 keywords = ["airplay", "homepod", "audio", "windows", "streaming"]
 categories = ["multimedia::audio"]
-rust-version = "1.95"
+rust-version = "1.100"
 publish = false
 
 [[bin]]

@@ -20,7 +20,7 @@ The project builds on Windows only, with the MSVC toolchain. Before you report a
 done, run each step of `.github/workflows/ci.yml` locally. Keep its env vars, such as
 `RUSTDOCFLAGS=-D warnings` for `cargo doc`.
 
-- MSRV is Rust 1.95 (`rust-version` in `Cargo.toml`). Do not use std APIs newer than 1.95.
+- MSRV is Rust 1.100 (`rust-version` in `Cargo.toml`). Do not use std APIs newer than 1.100.
 - Always pass `--locked`. Change `Cargo.lock` only when the task is a dependency change.
 - `ZEPHON_DEMO=1 cargo run` starts the GUI with made-up rooms and a temporary settings folder.
   Use it to check UI changes by hand and for screenshots.
