@@ -12,6 +12,8 @@ All notable changes to this project are listed here. The format follows
   0.13, needs it.
 - Nyx-Refrain 0.9.5: steadier capture on sound cards whose clock runs far off (up to
   1000 ppm), and the capture follows a new default output device that has another format.
+- A build that is not a release shows the commit after its version, such as
+  `1.0.1+3.g780ceb5`, in the settings window, the log and `--version`.
 
 ## [1.0.0] - 2026-11-13
 

@@ -16,7 +16,7 @@ use crate::{APP_TITLE, capture, controller, discovery, firewall, logging, single
 #[derive(Parser, Debug)]
 #[command(
     name = "zephon",
-    version,
+    version = crate::VERSION,
     about = "Streams PC audio to AirPlay 2 receivers (HomePod). No arguments opens the GUI."
 )]
 struct Cli {
@@ -110,11 +110,7 @@ pub fn run() -> ExitCode {
         _ => "warn,discovery=error",
     };
     logging::init_logging(console_level);
-    info!(
-        "{APP_TITLE} {} starting: {:?}",
-        env!("CARGO_PKG_VERSION"),
-        cli.command
-    );
+    info!("{APP_TITLE} {} starting: {:?}", crate::VERSION, cli.command);
 
     let result = match cli.command {
         None => {

@@ -728,7 +728,7 @@ impl SettingsView {
         vec![
             row(
                 "Zephon",
-                Desc::plain(format!("Version {}", env!("CARGO_PKG_VERSION"))),
+                Desc::plain(format!("Version {}", crate::VERSION)),
                 div().into_any_element(),
             ),
             row(

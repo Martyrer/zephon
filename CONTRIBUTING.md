@@ -68,6 +68,11 @@ as `0.2.0-beta`, is published as a prerelease. A section headed `- unreleased` i
 date does not ship, so a version bump can wait on main until the release day. If a release
 fails, fix the cause and run the workflow again from the Actions tab.
 
+Only a build of a release commit shows the plain version. Every other build adds the number of
+commits since the last release tag and the commit, such as `1.0.1+3.g780ceb5`, and `.dirty`
+for uncommitted changes (`build/version.rs`). Run `git fetch --tags` after a release, or a
+local build of it counts from the tag before.
+
 ## License
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in
