@@ -40,20 +40,25 @@ const USER_VOLUME_HOLD: Duration = Duration::from_millis(1500);
 /// Minimum gap between saves of the new-room volume while dragging.
 const VOLUME_SAVE_INTERVAL: Duration = Duration::from_millis(250);
 
-/// The open settings window.
-struct OpenSettings(AnyWindowHandle);
+/// The settings window: `None` while it is opening, then its handle.
+struct OpenSettings(Option<AnyWindowHandle>);
 
 impl Global for OpenSettings {}
 
 /// Opens the settings window over `parent` (the main window), or brings it to the front when
 /// it is open.
 pub fn open(parent: &Window, cx: &mut App) {
-    if let Some(handle) = cx.try_global::<OpenSettings>().map(|o| o.0)
-        && handle
-            .update(cx, |_, window, _| window.activate_window())
-            .is_ok()
-    {
-        return;
+    match cx.try_global::<OpenSettings>().map(|o| o.0) {
+        // Still opening: a second click must not open a second window.
+        Some(None) => return,
+        Some(Some(handle))
+            if handle
+                .update(cx, |_, window, _| window.activate_window())
+                .is_ok() =>
+        {
+            return;
+        }
+        _ => {}
     }
     let Some(live) = cx.try_global::<LiveHandle>().map(|l| l.0.clone()) else {
         return;
@@ -82,20 +87,30 @@ pub fn open(parent: &Window, cx: &mut App) {
         bounds.origin.y = fit(bounds.origin.y, area.origin.y, end.y - bounds.size.height);
     }
     let options = super::window_options(WINDOW_TITLE, bounds, size(px(380.), px(360.)));
-    match open_window(options, cx, move |window, cx| {
+    let opening = open_window(options, cx, move |window, cx| {
         glass::init_frame(window);
         cx.new(|cx| SettingsView::new(live, window, cx))
-    }) {
-        Ok((handle, _)) => cx.set_global(OpenSettings(handle)),
-        Err(e) => tracing::error!("Could not open the settings window: {e:#}"),
-    }
+    });
+    cx.set_global(OpenSettings(None));
+    // The window opens asynchronously; dropping the task would cancel it.
+    cx.spawn(async move |cx| {
+        let opened = opening.await;
+        cx.update(|cx| match opened {
+            Ok((handle, _)) => cx.set_global(OpenSettings(Some(handle))),
+            Err(e) => {
+                tracing::error!("Could not open the settings window: {e:#}");
+                cx.remove_global::<OpenSettings>();
+            }
+        });
+    })
+    .detach();
 }
 
 /// Forgets the settings window once it is closed.
 pub fn closed(id: WindowId, cx: &mut App) {
     if cx
         .try_global::<OpenSettings>()
-        .is_some_and(|o| o.0.window_id() == id)
+        .is_some_and(|o| o.0.is_some_and(|h| h.window_id() == id))
     {
         cx.remove_global::<OpenSettings>();
     }

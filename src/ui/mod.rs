@@ -856,32 +856,39 @@ pub fn run() {
 
         let bounds = Bounds::centered(None, size(px(560.), px(760.)), cx);
         let options = window_options(APP_TITLE, bounds, size(px(360.), px(420.)));
-        match open_window(options, cx, move |window, cx| {
+        let opening = open_window(options, cx, move |window, cx| {
             glass::init_frame(window);
             cx.new(|cx| MainWindow::new(live, window, cx))
-        }) {
-            Ok((main, _)) => {
-                // Closing the main window quits (closing the settings, too); closing the
-                // settings window only forgets it. The sessions are torn down after the
-                // event loop has ended (below), so no window sits frozen meanwhile.
-                cx.on_window_closed(move |cx, id| {
-                    if id == main.window_id() {
-                        for w in cx.windows() {
-                            let _ = w.update(cx, |_, window, _| window.remove_window());
+        });
+        // The window opens asynchronously; dropping the task would cancel it.
+        let ctl = ctl.clone();
+        cx.spawn(async move |cx| {
+            let opened = opening.await;
+            cx.update(|cx| match opened {
+                Ok((main, _)) => {
+                    // Closing the main window quits (closing the settings, too); closing the
+                    // settings window only forgets it. The sessions are torn down after the
+                    // event loop has ended (below), so no window sits frozen meanwhile.
+                    cx.on_window_closed(move |cx, id| {
+                        if id == main.window_id() {
+                            for w in cx.windows() {
+                                let _ = w.update(cx, |_, window, _| window.remove_window());
+                            }
+                            cx.quit();
+                        } else {
+                            settings_window::closed(id, cx);
                         }
-                        cx.quit();
-                    } else {
-                        settings_window::closed(id, cx);
-                    }
-                })
-                .detach();
-                ctl.send(Command::Resume);
-            }
-            Err(e) => {
-                tracing::error!("Could not open the window: {e:#}");
-                cx.quit();
-            }
-        }
+                    })
+                    .detach();
+                    ctl.send(Command::Resume);
+                }
+                Err(e) => {
+                    tracing::error!("Could not open the window: {e:#}");
+                    cx.quit();
+                }
+            });
+        })
+        .detach();
     });
     // The windows are gone: TEARDOWN every session (bounded) before the process exits.
     on_exit.shutdown(SHUTDOWN_TIMEOUT);
