@@ -23,8 +23,8 @@ such as TuneBlade can still find a HomePod but can no longer play to it. Zephon 
 - Streams system audio from any playback device (WASAPI loopback), not just the default one.
 - Several rooms at once from one shared capture. A room that fails does not stop the others, and
   a room that loses its connection while playing reconnects by itself.
-- Per-room volume, applied live, and optionally following volume changes made on the phone or
-  HomePod.
+- Per-room volume, applied live and kept between launches, and optionally following volume
+  changes made on the phone or HomePod while the room plays.
 - Per-room latency profile: **Low** (about 125 ms behind the PC), **Balanced** (165 ms, the
   default) or **Stable** (257 ms, rides out Wi-Fi drops). The window says when rooms on different profiles play out of step.
 - Network loss shown per room (resends and lost packets per minute).
