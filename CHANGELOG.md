@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-13
+
 ### Fixed
 
 - A room's saved volume is kept at launch. With "Volume follows phone" on, the app used to
