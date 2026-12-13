@@ -6,6 +6,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A room's saved volume is kept at launch. With "Volume follows phone" on, the app used to
+  show the volume the idle receiver reported instead (a HomePod goes back to its own level
+  after a stream), so the slider opened at, for example, 86 instead of the saved 100.
+
 ## [1.0.1] - 2026-12-09
 
 ### Changed

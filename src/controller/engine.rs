@@ -1100,8 +1100,10 @@ impl Engine {
                     }
                 } else {
                     to_probe.push((f.name.clone(), f.addr));
-                    // Start volume: the saved one. While the receiver's own volume is
-                    // followed, the volume read from it (just below) replaces it.
+                    // Start volume: the saved one, else the volume read from the receiver
+                    // (just below). An idle receiver reports its own volume, not the one we
+                    // last set (a HomePod goes back to its own level), so it never replaces a
+                    // saved volume. Following the receiver applies to a room that plays.
                     let saved = self.settings.volume_of(&f.name);
                     st.receivers.push(ReceiverView {
                         selected: self.settings.is_selected(&f.name),
@@ -1112,7 +1114,7 @@ impl Engine {
                         model: f.model,
                         online: browse,
                         volume_pct: saved.unwrap_or(DEFAULT_VOLUME_PCT),
-                        volume_known: saved.is_some() && !self.settings.volume_follows_receiver,
+                        volume_known: saved.is_some(),
                         status: Status::Idle,
                         stats: None,
                         restarting: false,
@@ -1739,6 +1741,24 @@ mod tests {
                 ("living room", true, LatencyProfile::Stable, false),
             ]
         );
+    }
+
+    #[test]
+    fn a_saved_volume_wins_over_the_volume_read_from_the_receiver() {
+        // Follows the receiver (the default): an idle receiver reports its own volume, not the
+        // one this app last set, so only a room without a saved volume takes it.
+        let mut s = Settings::default();
+        s.set_volume("Bathroom", 100.0);
+        let mut e = idle_engine(&["Kitchen"], s);
+        no_probes(&mut e, &["Bathroom", "Office"]);
+        e.merge_receivers(
+            vec![found("Bathroom", 22, None), found("Office", 23, None)],
+            true,
+        );
+        e.on_internal(Internal::Volume("Bathroom".into(), Some(86.0)));
+        e.on_internal(Internal::Volume("Office".into(), Some(73.0)));
+        assert_eq!(view(&e, "Bathroom").volume_pct, 100.0);
+        assert_eq!(view(&e, "Office").volume_pct, 73.0);
     }
 
     #[tokio::test]

@@ -72,8 +72,9 @@ pub struct Settings {
     pub was_playing: bool,
     /// GUI: play again on launch when `was_playing`, once the rooms are found.
     pub resume_on_launch: bool,
-    /// Volume changes made on the receiver (phone, Home app) move the slider. Off: they are
-    /// ignored and the app's slider is the only control.
+    /// Volume changes made on the receiver (phone, Home app) while a room plays move the
+    /// slider. Off: they are ignored and the app's slider is the only control. Either way, a
+    /// saved volume is not replaced by the volume an idle receiver reports at launch.
     pub volume_follows_receiver: bool,
     /// GUI color theme.
     #[serde(deserialize_with = "lenient")]
