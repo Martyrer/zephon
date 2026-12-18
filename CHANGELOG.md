@@ -6,6 +6,11 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the libraries the app uses to their latest compatible versions, among them tokio
+  1.54.2.
+
 ## [1.0.2] - 2026-12-13
 
 ### Fixed
