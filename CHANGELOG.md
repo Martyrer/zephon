@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Fixed
 
 - A Samsung soundbar plays. It showed the stream as connected, and the room showed no loss,
