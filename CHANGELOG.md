@@ -6,6 +6,19 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A Samsung soundbar plays. It showed the stream as connected, and the room showed no loss,
+  but the soundbar stayed silent. The fix changes the order of the requests that start a
+  stream (Nyx-Refrain pull request #22). Other speakers that use Apple's AirPlay kit for other
+  brands may have had the same problem; they are untested.
+
+### Changed
+
+- Nyx-Refrain is pinned to upstream master after release 0.9.5 plus the fix above, taken from a
+  fork until upstream merges it. Upstream changes since 0.9.5: discovery also sends a standard
+  multicast query, so it finds receivers whose answers do not fit a legacy query.
+
 ## [1.0.3] - 2026-12-18
 
 ### Changed

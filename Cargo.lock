@@ -984,7 +984,7 @@ dependencies = [
 [[package]]
 name = "capture"
 version = "0.9.5"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
+source = "git+https://github.com/Martyrer/Nyx-Refrain?rev=e6d1494#e6d14946e6c189262556efa778dcb04dae8b2c72"
 dependencies = [
  "anyhow",
  "hound",
@@ -1653,7 +1653,7 @@ dependencies = [
 [[package]]
 name = "discovery"
 version = "0.9.5"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
+source = "git+https://github.com/Martyrer/Nyx-Refrain?rev=e6d1494#e6d14946e6c189262556efa778dcb04dae8b2c72"
 dependencies = [
  "anyhow",
  "netutil",
@@ -4635,7 +4635,7 @@ dependencies = [
 [[package]]
 name = "netutil"
 version = "0.9.5"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
+source = "git+https://github.com/Martyrer/Nyx-Refrain?rev=e6d1494#e6d14946e6c189262556efa778dcb04dae8b2c72"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -5620,7 +5620,7 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 [[package]]
 name = "pipeline"
 version = "0.9.5"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
+source = "git+https://github.com/Martyrer/Nyx-Refrain?rev=e6d1494#e6d14946e6c189262556efa778dcb04dae8b2c72"
 dependencies = [
  "anyhow",
  "capture",
@@ -5892,7 +5892,7 @@ dependencies = [
 [[package]]
 name = "pwnative"
 version = "0.9.5"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
+source = "git+https://github.com/Martyrer/Nyx-Refrain?rev=e6d1494#e6d14946e6c189262556efa778dcb04dae8b2c72"
 dependencies = [
  "libc",
  "rtrb",
@@ -6131,7 +6131,7 @@ checksum = "f2d43a8c8c74056248124068fde0df374d1ddf9039e747d190f01c36faeaab08"
 [[package]]
 name = "raop"
 version = "0.9.5"
-source = "git+https://github.com/pStrikeZ/Nyx-Refrain?rev=ca57c18#ca57c18eb583e3a377de01f0d07ba9567a4325d3"
+source = "git+https://github.com/Martyrer/Nyx-Refrain?rev=e6d1494#e6d14946e6c189262556efa778dcb04dae8b2c72"
 dependencies = [
  "capture",
  "chacha20poly1305",

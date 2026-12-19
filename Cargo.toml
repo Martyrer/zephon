@@ -16,15 +16,17 @@ publish = false
 name = "zephon"
 path = "src/main.rs"
 
-# Nyx-Refrain library crates, pinned to release 0.9.5 (see docs/adr/0001-*.md).
+# Nyx-Refrain library crates, pinned to upstream master after release 0.9.5 plus the start
+# order fix for Samsung soundbars (pStrikeZ/Nyx-Refrain#22), from a fork until upstream merges
+# it (see docs/adr/0001-*.md).
 # Before bumping `rev`, read the diff of these crates (especially raop/src/ap2/session.rs)
 # and re-run the listening and latency checks.
 [dependencies]
-capture = { git = "https://github.com/pStrikeZ/Nyx-Refrain", rev = "ca57c18" }
-raop = { git = "https://github.com/pStrikeZ/Nyx-Refrain", rev = "ca57c18" }
-pipeline = { git = "https://github.com/pStrikeZ/Nyx-Refrain", rev = "ca57c18" }
-discovery = { git = "https://github.com/pStrikeZ/Nyx-Refrain", rev = "ca57c18" }
-netutil = { git = "https://github.com/pStrikeZ/Nyx-Refrain", rev = "ca57c18" }
+capture = { git = "https://github.com/Martyrer/Nyx-Refrain", rev = "e6d1494" }
+raop = { git = "https://github.com/Martyrer/Nyx-Refrain", rev = "e6d1494" }
+pipeline = { git = "https://github.com/Martyrer/Nyx-Refrain", rev = "e6d1494" }
+discovery = { git = "https://github.com/Martyrer/Nyx-Refrain", rev = "e6d1494" }
+netutil = { git = "https://github.com/Martyrer/Nyx-Refrain", rev = "e6d1494" }
 
 tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "time", "signal", "sync", "net", "io-util"] }
 anyhow = "1"
