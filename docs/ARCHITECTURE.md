@@ -2,7 +2,11 @@
 
 Zephon is a thin Rust app around the [Nyx-Refrain](https://github.com/pStrikeZ/Nyx-Refrain)
 library crates `raop`, `capture`, `pipeline`, `discovery` and `netutil`. They are git
-dependencies pinned to `rev = "ca57c18"` (release 0.9.5). The reasons for this stack are in
+dependencies pinned to `rev = "e6d1494"`: upstream master after release 0.9.5, plus the start
+order fix for Samsung soundbars
+([pStrikeZ/Nyx-Refrain#22](https://github.com/pStrikeZ/Nyx-Refrain/pull/22)). Until upstream
+merges it, the crates come from the fork
+[Martyrer/Nyx-Refrain](https://github.com/Martyrer/Nyx-Refrain). The reasons for this stack are in
 [ADR 0001](adr/0001-airplay2-ntp-pcm-on-nyx-refrain-crates.md). Terms are defined in the
 [glossary](GLOSSARY.md), and the UI design is in [design/DESIGN.md](design/DESIGN.md).
 

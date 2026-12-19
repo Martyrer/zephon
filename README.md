@@ -36,8 +36,8 @@ such as TuneBlade can still find a HomePod but can no longer play to it. Zephon 
 ## Requirements
 
 - Windows 11 (Windows 10 may work, without the glass effects).
-- AirPlay 2 receivers on the same LAN. Tested with HomePod mini. Other AirPlay 2 speakers and
-  TVs are found and may work.
+- AirPlay 2 receivers on the same LAN. Tested with HomePod mini and a Samsung soundbar. Other
+  AirPlay 2 speakers and TVs are found and may work.
 - An inbound Windows Firewall rule for `zephon.exe` (the app offers to add it, see below).
 
 ## Install
@@ -100,8 +100,8 @@ neither is the firewall rule.
 - **DRM and exclusive-mode audio** cannot be captured by WASAPI loopback.
 - **Rooms are identified by name.** Two receivers with the same name show as one room. Give each
   receiver a unique name in the Home app.
-- **Receiver support.** Only HomePod mini has been tested. AirPlay 1-only receivers are not
-  supported.
+- **Receiver support.** Tested with HomePod mini and a Samsung soundbar. AirPlay 1-only
+  receivers are not supported.
 - **Untested:** long sessions, sleep and resume, many rooms at once.
 
 ## Build from source
@@ -123,8 +123,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is laid out, a
 ## Credits
 
 - The AirPlay 2 protocol, capture pipeline, discovery and firewall code come from the
-  [Nyx-Refrain](https://github.com/pStrikeZ/Nyx-Refrain) library crates (MIT), pinned to release
-  0.9.5. Zephon is the app around them.
+  [Nyx-Refrain](https://github.com/pStrikeZ/Nyx-Refrain) library crates (MIT), pinned to a
+  commit after release 0.9.5. Zephon is the app around them.
 - The GUI is built with [gpui-kit](https://gpui-kit.com) on Zed's [GPUI](https://www.gpui.rs/).
 
 ## License
